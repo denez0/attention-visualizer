@@ -27,7 +27,7 @@ def main():
         sys.exit(f"Input must include mask token {tokenizer.mask_token}.")
 
     # Use model to process input
-    # change due to incompability of transformers with tf
+    # change due to incompatibility of transformers with tf
     model = TFBertForMaskedLM.from_pretrained(MODEL, use_safetensors=False)
     result = model(**inputs, output_attentions=True)
     # result also includes loss and hidden state
